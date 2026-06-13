@@ -1,0 +1,39 @@
+{
+  "stage": "1008A_PROVIDER_SANDBOX_PLANNING",
+  "final_status": "XIAOJIAO_PROVIDER_SANDBOX_PLANNING_PASS",
+  "zip_path": "docs/audit_packages/xiaojiao_provider_sandbox_planning_1008A.zip",
+  "zip_entry_count": 7,
+  "zip_sha256": "52463984AAC562D4DDCA7CD31490DF7B3B6F59AEA4345CE024F851472E386818",
+  "entries": [
+    "docs/audit/xiaojiao_provider_sandbox_planning_1008A_report.md",
+    "docs/audit/xiaojiao_provider_sandbox_planning_1008A_result.json",
+    "docs/audit_packages/xiaojiao_provider_sandbox_planning_1008A_manifest.json",
+    "docs/foundation/xiaojiao_provider_sandbox_planning_1008A.json",
+    "docs/foundation/xiaojiao_provider_sandbox_planning_1008A.md",
+    "samples/xiaojiao_provider_sandbox_planning_1008A/provider_sandbox_planning_sample_1008A.json",
+    "scripts/validate_xiaojiao_provider_sandbox_planning_1008A.py"
+  ],
+  "manifest_minus_zip": [],
+  "zip_minus_manifest": [],
+  "boundary": {
+    "planning_only": true,
+    "provider_sandbox_entered": false,
+    "provider_called": false,
+    "model_called": false,
+    "api_key_configured": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "formal_apply_performed": false,
+    "default_route_changed": false,
+    "real_resource_library_connected": false,
+    "student_runtime_connected": false,
+    "teacher_control_surface_connected": false,
+    "public_display_surface_connected": false,
+    "classroom_runtime_connected": false,
+    "frontend_runtime_modified": false,
+    "teacher_review_required": true
+  },
+  "next_stage": "1008B_PROVIDER_SANDBOX_HANDOUT_AND_SECTION_PATCH_PENDING_REVIEW"
+}

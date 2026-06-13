@@ -1,0 +1,39 @@
+{
+  "stage": "1008A_PROVIDER_SANDBOX_PLANNING",
+  "final_status": "XIAOJIAO_PROVIDER_SANDBOX_PLANNING_PASS",
+  "pass": true,
+  "marker": "ALL_1008A_PROVIDER_SANDBOX_PLANNING_CHECKS_OK",
+  "planning_only": true,
+  "provider_inventory_completed": true,
+  "allowed_sandbox_task_count": 2,
+  "allowed_sandbox_tasks": [
+    "generate_handout_candidate",
+    "shorten_second_activity_candidate"
+  ],
+  "model_candidate_request_contract_defined": true,
+  "work_object_patch_contract_defined": true,
+  "teacher_review_required": true,
+  "boundary": {
+    "planning_only": true,
+    "provider_sandbox_entered": false,
+    "provider_called": false,
+    "model_called": false,
+    "api_key_configured": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "formal_apply_performed": false,
+    "default_route_changed": false,
+    "real_resource_library_connected": false,
+    "student_runtime_connected": false,
+    "teacher_control_surface_connected": false,
+    "public_display_surface_connected": false,
+    "classroom_runtime_connected": false,
+    "frontend_runtime_modified": false,
+    "teacher_review_required": true
+  },
+  "zip_entry_count": 7,
+  "zip_sha256": "52463984AAC562D4DDCA7CD31490DF7B3B6F59AEA4345CE024F851472E386818",
+  "next_stage": "1008B_PROVIDER_SANDBOX_HANDOUT_AND_SECTION_PATCH_PENDING_REVIEW"
+}

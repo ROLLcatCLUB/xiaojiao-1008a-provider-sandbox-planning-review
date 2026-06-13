@@ -1,0 +1,155 @@
+{
+  "stage": "1008A_PROVIDER_SANDBOX_PLANNING",
+  "fixture_type": "provider_sandbox_planning_only",
+  "positioning_guard": {
+    "xiaojiao_identity": "teacher_work_state_driven_intelligent_organization_system",
+    "not_a_default_ai_generation_tool": true,
+    "not_a_ppt_tool": true,
+    "not_a_classroom_platform_switch": true,
+    "not_a_resource_library_home": true
+  },
+  "provider_inventory": {
+    "source_files_inspected": [
+      "backend/xiaobei_ai/providers.py",
+      "backend/xiaobei_ai/routes.py"
+    ],
+    "existing_provider_families_seen": [
+      "PROVIDER_FAMILY_MINIMAX",
+      "PROVIDER_FAMILY_OPENAI",
+      "PROVIDER_FAMILY_ANTHROPIC",
+      "PROVIDER_FAMILY_LOCAL"
+    ],
+    "existing_generation_entrypoints_seen": [
+      "generate_json_patch",
+      "_generate_openai_compatible",
+      "_generate_anthropic_compatible",
+      "_generate_mock_patch",
+      "/api/xiaobei/ai/generate_patch"
+    ],
+    "runtime_change_allowed_in_1008A": false,
+    "provider_call_allowed_in_1008A": false
+  },
+  "allowed_sandbox_tasks_for_next_stage": [
+    {
+      "task_id": "generate_handout_candidate",
+      "work_object": "handout_L003",
+      "source_surface": "lesson_focus",
+      "input_context_policy": "trimmed_context_only",
+      "required_context": [
+        "grade",
+        "lesson_title",
+        "confirmed_or_candidate_lesson_goal",
+        "lesson_structure_summary",
+        "teacher_selected_handout_constraints"
+      ],
+      "forbidden_context": [
+        "full_chat_history",
+        "full_work_state_dump",
+        "unrelated_lessons",
+        "raw_secret_or_api_key",
+        "student_private_data"
+      ],
+      "expected_output": "work_object_patch",
+      "teacher_review_required": true,
+      "formal_apply_before_review": false
+    },
+    {
+      "task_id": "shorten_second_activity_candidate",
+      "work_object": "lesson_design_L003",
+      "source_surface": "lesson_focus",
+      "input_context_policy": "scoped_section_context_only",
+      "required_context": [
+        "section_2_current_duration",
+        "section_2_activity_steps",
+        "total_lesson_minutes",
+        "teacher_intent",
+        "constraints_keep_core_objective"
+      ],
+      "forbidden_context": [
+        "full_lesson_library",
+        "full_chat_history",
+        "full_work_state_dump",
+        "unrelated_resource_library"
+      ],
+      "expected_output": "work_object_patch",
+      "teacher_review_required": true,
+      "formal_apply_before_review": false
+    }
+  ],
+  "model_candidate_envelope_contract": {
+    "envelope_id": "provider_sandbox_candidate_request_1008A",
+    "provider_sandbox_allowed_next_stage": true,
+    "provider_called_in_this_stage": false,
+    "request_shape": {
+      "candidate_request_id": "string",
+      "task_id": "generate_handout_candidate | shorten_second_activity_candidate",
+      "work_object_id": "string",
+      "context_pack": {
+        "policy_id": "string",
+        "included_fields": [],
+        "excluded_fields": []
+      },
+      "output_contract": {
+        "type": "work_object_patch",
+        "review_status": "pending_teacher_review",
+        "formal_apply_allowed": false
+      },
+      "safety": {
+        "teacher_review_required": true,
+        "default_route_switch_allowed": false,
+        "memory_write_allowed": false,
+        "database_write_allowed": false,
+        "formal_export_allowed": false
+      }
+    }
+  },
+  "work_object_patch_contract": {
+    "patch_id": "string",
+    "target_work_object_id": "string",
+    "patch_type": "handout_candidate | lesson_section_revision_candidate",
+    "ops": [
+      {
+        "op": "replace | add",
+        "path": "string",
+        "before_preview": "string",
+        "after_preview": "string"
+      }
+    ],
+    "review_gate": {
+      "teacher_review_required": true,
+      "teacher_can_accept": true,
+      "teacher_can_reject": true,
+      "teacher_can_regenerate": true,
+      "teacher_can_request_revision": true,
+      "formal_apply_before_accept": false
+    }
+  },
+  "abort_rules": [
+    "Abort if model output is free-form text without work_object_patch.",
+    "Abort if provider request includes full chat history or full Work State dump.",
+    "Abort if any result tries to write database, memory, Feishu, export, or frontend state directly.",
+    "Abort if provider sandbox tries to switch default route or enter classroom/student runtime.",
+    "Abort if teacher_review_required is false."
+  ],
+  "boundary": {
+    "planning_only": true,
+    "provider_sandbox_entered": false,
+    "provider_called": false,
+    "model_called": false,
+    "api_key_configured": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "formal_apply_performed": false,
+    "default_route_changed": false,
+    "real_resource_library_connected": false,
+    "student_runtime_connected": false,
+    "teacher_control_surface_connected": false,
+    "public_display_surface_connected": false,
+    "classroom_runtime_connected": false,
+    "frontend_runtime_modified": false,
+    "teacher_review_required": true
+  },
+  "next_stage": "1008B_PROVIDER_SANDBOX_HANDOUT_AND_SECTION_PATCH_PENDING_REVIEW"
+}
